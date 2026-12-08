@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>NEET Mock Test Tracker</title>
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#666;--line:#d7d7d7;--soft:#f3f3f3;--dark:#111}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#000;color:#fff;padding:22px 17px 18px}header h1{font-size:23px;margin:0 0 4px;letter-spacing:.3px}header p{margin:0;color:#ccc;font-size:12px;letter-spacing:1px}
+main{max-width:850px;margin:auto;padding:14px}.panel{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0;background:#fff}
+h2{font-size:17px;margin:0 0 10px}.sub{color:var(--muted);font-size:12px;margin-top:-5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f2f2f2;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:#555}
+.progress{height:9px;background:#e5e5e5;border-radius:99px;overflow:hidden;margin:9px 0}.bar{height:100%;background:#111;width:0}
+.subject{border-top:1px solid var(--line);padding:12px 0}.subject:first-of-type{border-top:0}.subject h3{font-size:15px;margin:0 0 8px}
+.topic{border:1px solid #e1e1e1;border-radius:9px;padding:10px;margin:7px 0}.topichead{display:flex;align-items:flex-start;gap:9px}.topichead input[type=checkbox]{width:19px;height:19px;accent-color:#111;flex:none;margin:2px 0}.topicname{font-weight:650;flex:1}.topicdone .topicname{text-decoration:line-through;color:#777}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0 28px}.tasks label{font-size:12px;color:#333;display:flex;gap:6px;align-items:center}.tasks input{accent-color:#111}
+input,textarea,button{font:inherit}input[type=text],input[type=number],input[type=date],textarea{width:100%;border:1px solid #bbb;border-radius:8px;padding:9px;background:#fff;color:#111}textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field label{display:block;font-size:12px;color:#555;margin:0 0 4px}
+button{border:1px solid #111;background:#111;color:#fff;border-radius:9px;padding:10px 13px;font-weight:600;cursor:pointer}button.secondary{background:#fff;color:#111}button:active{opacity:.75}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.dayrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.log{border-top:1px solid var(--line);padding:10px 0}.log:first-child{border:0}.logtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.small{font-size:12px;color:#666}
+@media(max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.tasks{grid-template-columns:1fr}.grid2,.dayrow{grid-template-columns:1fr 1fr}}
+
+.motivation{border:1.5px solid #111;border-radius:15px;padding:14px;margin:12px 0;background:#fff;overflow:hidden}
+.motivation-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.motivation h2{font-size:18px;margin:0 0 4px}
+.motivation p{font-size:12px;color:#555;margin:0}
+.doodle{width:112px;max-width:34%;height:auto;flex:none}
+.quote{margin-top:10px;border-top:1px dashed #aaa;padding-top:10px;font-weight:700;font-size:14px;letter-spacing:.2px}
+.quote small{display:block;font-weight:400;color:#666;font-size:11px;margin-top:3px}
+.mini-doodles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.doodle-tile{border:1px solid #ddd;border-radius:11px;padding:9px 5px;text-align:center;min-width:0}
+.doodle-tile svg{width:38px;height:38px;display:block;margin:0 auto 5px}
+.doodle-tile b{font-size:10px;display:block}
+.motivation-note{font-size:11px;color:#555;text-align:center;margin:0 0 4px}
+
+</style>
+</head>
+<body>
+<header><h1>NEET 2027 · MOCK TEST TRACKER</h1><p>AAYUSHI JOSHI · BLACK & WHITE EDITION</p></header>
+<main>
+
+<section class="motivation" aria-label="Daily motivation">
+  <div class="motivation-top">
+    <div>
+      <h2>YOUR DREAM IS WORTH THE WORK.</h2>
+      <p>Future Dr. Aayushi · NEET 2027</p>
+    </div>
+    <svg class="doodle" viewBox="0 0 130 112" role="img" aria-label="Hand-drawn mountain sunrise">
+      <g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 91 L43 43 L61 66 L82 28 L121 91 Z"/>
+        <path d="M32 91 L58 62 L73 79 L91 56 L115 91"/>
+        <path d="M72 28 Q82 18 92 28 M77 19 Q82 11 87 19"/>
+        <path d="M14 28 Q22 20 30 28 M10 37 Q20 31 29 37"/>
+        <path d="M15 100 Q65 105 119 100"/>
+        <path d="M48 43 L54 51 L61 45 M82 28 L89 39 L96 32"/>
+      </g>
+      <circle cx="104" cy="19" r="8" fill="none" stroke="#111" stroke-width="2"/>
+      <path d="M104 5 V1 M104 37 V33 M90 19 H86 M122 19 H118" stroke="#111" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="quote">“A little progress every day adds up to big results.”<small>One focused session at a time. Keep going.</small></div>
+</section>
+<div class="mini-doodles" aria-label="Study motivation reminders">
+  <div class="doodle-tile">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10 Q16 6 24 12 Q32 6 41 10 V37 Q32 33 24 39 Q16 33 7 37 Z"/><path d="M24 12 V39 M12 16 Q18 15 20 18 M28 18 Q34 15 37 16"/></svg>
+    <b>READ. REVISE.</b>
+  </div>
+  <div class="doodle-tile">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 36 L34 12 L40 18 L16 42 L8 44 Z"/><path d="M30 16 L36 22 M8 44 L16 42 M7 8 L9 13 L14 15 L9 17 L7 22 L5 17 L1 15 L5 13 Z"/></svg>
+    <b>PRACTISE. IMPROVE.</b>
+  </div>
+  <div class="doodle-tile">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 C20 12 10 21 10 30 A14 14 0 0 0 38 30 C38 21 28 12 24 5 Z"/><path d="M17 31 Q20 38 28 35 M18 25 Q24 20 30 25"/></svg>
+    <b>REST. REPEAT.</b>
+  </div>
+</div>
+<p class="motivation-note">You don't need a perfect day. You just need to show up. ♡</p>
+
+<section class="panel">
+<h2>Mock test overview</h2>
+<div class="grid2">
+<div class="field"><label>Mock test date</label><input id="mockDate" type="date"></div>
+<div class="field"><label>Target study hours</label><input id="targetHours" type="number" min="1" max="24" value="8"></div>
+</div>
+<div class="stats" style="margin-top:12px">
+<div class="stat"><b id="doneCount">0/10</b><span>Topics completed</span></div>
+<div class="stat"><b id="percent">0%</b><span>Overall progress</span></div>
+<div class="stat"><b id="hoursTotal">0h</b><span>Total study time</span></div>
+</div>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="small" id="progressText">Har topic ke tasks tick karte jao.</div>
+</section>
+<section class="panel"><h2>Chapter-wise checklist</h2><p class="sub">Har chapter mein Revision, Notes aur Questions alag tick karo. Chapter tab complete hoga jab teenon done hon.</p>
+<div id="subjects"></div></section>
+<section class="panel">
+<h2>Daily study log</h2><p class="sub">Roz kitne ghante padhe aur kya complete kiya, yahan add karo.</p>
+<div class="grid2">
+<div class="field"><label>Date</label><input type="date" id="logDate"></div>
+<div class="field"><label>Study hours</label><input type="number" id="logHours" min="0" max="24" step=".25" placeholder="e.g. 5.5"></div>
+</div>
+<div class="field" style="margin-top:9px"><label>Aaj kya padha / kitne questions kiye?</label><textarea id="logWork" placeholder="Example: Equilibrium revision + 60 MCQs"></textarea></div>
+<div class="field" style="margin-top:9px"><label>Doubts / kal ka target</label><textarea id="logDoubts" placeholder="Doubts, weak points, next-day target..."></textarea></div>
+<button style="margin-top:10px" id="saveLog">Save today's log</button>
+<div id="logs" style="margin-top:10px"></div>
+</section>
+<section class="panel">
+<h2>Quick notes & weak topics</h2>
+<textarea id="quickNotes" placeholder="Formulae to revise, mistakes, important NCERT lines, weak topics..."></textarea>
+</section>
+<section class="panel">
+<h2>Progress backup</h2><p class="sub">Data isi browser mein automatically save hota hai. Backup file se phone/browser change hone par progress restore kar sakti ho.</p>
+<div class="actions"><button id="export">Export backup</button><button class="secondary" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" hidden><button class="secondary" id="reset">Reset tracker</button></div>
+<p class="small" id="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const syllabus=[
+["Physics",["Oscillations","Waves","Thermal Properties of Matter","Thermodynamics","Kinetic Theory of Gases"]],
+["Chemistry",["Equilibrium","Redox Reaction","Electrochemistry"]],
+["Botany",["Anatomy of Flowering Plants","Plant Kingdom"]],
+["Zoology",["Neural Control and Coordination","Chemical Coordination and Integration"]]
+];
+const $=id=>document.getElementById(id);
+const key="aayushi_neet_mock_tracker_v1";
+let data={checks:{},logs:[],notes:"",mockDate:"",targetHours:8};
+function load(){try{const d=JSON.parse(localStorage.getItem(key)||"{}");data={...data,...d};}catch(e){}}
+function save(){localStorage.setItem(key,JSON.stringify(data));updateStats();}
+function idFor(topic,task){return topic+"::"+task}
+function render(){
+ const root=$("subjects");root.innerHTML="";
+ syllabus.forEach(([subject,topics])=>{
+  const block=document.createElement("div");block.className="subject";
+  const h=document.createElement("h3");h.textContent=subject;block.append(h);
+  topics.forEach(topic=>{
+   const card=document.createElement("div");card.className="topic";
+   const head=document.createElement("div");head.className="topichead";
+   const main=document.createElement("input");main.type="checkbox";main.checked=!!data.checks[idFor(topic,"complete")];
+   const name=document.createElement("div");name.className="topicname";name.textContent=topic;
+   head.append(main,name);card.append(head);
+   const tasks=document.createElement("div");tasks.className="tasks";
+   [["Revision","revision"],["Notes","notes"],["NCERT / theory","theory"],["MCQ practice","questions"],["Mistake review","mistakes"],["Doubt cleared","doubts"]].forEach(([label,task])=>{
+    const lab=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!data.checks[idFor(topic,task)];
+    cb.addEventListener("change",()=>{data.checks[idFor(topic,task)]=cb.checked;syncMain();save();});
+    lab.append(cb,document.createTextNode(label));tasks.append(lab);
+   });
+   function syncMain(){const all=[...tasks.querySelectorAll("input")].every(x=>x.checked);main.checked=all;data.checks[idFor(topic,"complete")]=all;card.classList.toggle("topicdone",all);}
+   main.addEventListener("change",()=>{tasks.querySelectorAll("input").forEach(x=>x.checked=main.checked);tasks.querySelectorAll("input").forEach((x,i)=>{const task=["revision","notes","theory","questions","mistakes","doubts"][i];data.checks[idFor(topic,task)]=x.checked;});data.checks[idFor(topic,"complete")]=main.checked;card.classList.toggle("topicdone",main.checked);save();});
+   card.append(tasks);syncMain();block.append(card);
+  });
+  root.append(block);
+ });
+}
+function updateStats(){
+ const topics=syllabus.flatMap(x=>x[1]);const done=topics.filter(t=>["revision","notes","theory","questions","mistakes","doubts"].every(k=>data.checks[idFor(t,k)])).length;
+ const total=topics.length,p=Math.round(done/total*100),hours=data.logs.reduce((s,l)=>s+(Number(l.hours)||0),0);
+ $("doneCount").textContent=done+"/"+total;$("percent").textContent=p+"%";$("hoursTotal").textContent=hours+"h";$("progressBar").style.width=p+"%";
+ $("progressText").textContent=done===total?"All chapters complete — mock ke liye final revision karo!":(total-done)+" topics abhi baaki hain.";
+}
+function renderLogs(){
+ const root=$("logs");root.innerHTML="";
+ [...data.logs].reverse().forEach((l,idx)=>{const div=document.createElement("div");div.className="log";const top=document.createElement("div");top.className="logtop";const b=document.createElement("b");b.textContent=l.date+" · "+l.hours+" hours";const del=document.createElement("button");del.className="secondary";del.textContent="Delete";del.onclick=()=>{data.logs.splice(data.logs.length-1-idx,1);save();renderLogs();};top.append(b,del);const p=document.createElement("p");p.textContent=l.work||"No study details added";p.style.margin="5px 0";const small=document.createElement("div");small.className="small";small.textContent=l.doubts?"Doubts / next target: "+l.doubts:"";div.append(top,p,small);root.append(div);});
+}
+load();render();$("mockDate").value=data.mockDate||"";$("targetHours").value=data.targetHours||8;$("quickNotes").value=data.notes||"";$("logDate").value=new Date().toISOString().slice(0,10);renderLogs();updateStats();
+$("mockDate").onchange=e=>{data.mockDate=e.target.value;save()};$("targetHours").onchange=e=>{data.targetHours=e.target.value;save()};$("quickNotes").oninput=e=>{data.notes=e.target.value;save()};
+$("saveLog").onclick=()=>{const hours=Number($("logHours").value);if(! $("logDate").value||$("logHours").value===""){ $("status").textContent="Date aur study hours fill karo.";return;}data.logs.push({date:$("logDate").value,hours,work:$("logWork").value,doubts:$("logDoubts").value});save();renderLogs();$("logHours").value="";$("logWork").value="";$("logDoubts").value="";$("status").textContent="Daily log saved.";};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Aayushi_NEET_Mock_Backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data={...data,...JSON.parse(await f.text())};save();render();renderLogs();$("quickNotes").value=data.notes||"";$("mockDate").value=data.mockDate||"";$("targetHours").value=data.targetHours||8;$("status").textContent="Backup restored successfully.";}catch(err){$("status").textContent="Backup file valid nahi hai."; }};
+$("reset").onclick=()=>{if(confirm("Kya tum poora tracker reset karna chahti ho? Pehle backup export kar lo.")){data={checks:{},logs:[],notes:"",mockDate:"",targetHours:8};save();render();renderLogs();$("quickNotes").value="";$("mockDate").value="";$("targetHours").value=8;$("status").textContent="Tracker reset ho gaya.";}}
+</script>
+</body></html>
